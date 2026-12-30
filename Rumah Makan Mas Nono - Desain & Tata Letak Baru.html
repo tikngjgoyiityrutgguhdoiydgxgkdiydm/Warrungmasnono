@@ -1,0 +1,2315 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light" />
+  <title>Rumah Makan Mas Nono — Menu & Pemesanan Langsung</title>
+  <style>
+    /* =====================================================================
+       VARIABEL DESAIN & RESET CSS MURNI (MANDIRI TANPA EKSTERNAL GAGAL)
+       ===================================================================== */
+    :root {
+      color-scheme: light;
+      --bg-halaman: #FBF6EF;
+      --bg-kartu: #FFFFFF;
+      --bg-krem-lembut: #F5ECE0;
+      --bg-krem-aksen: #EFE2D2;
+      --teks-utama: #1F1916;
+      --teks-sekunder: #574B43;
+      --teks-redup: #7A6C62;
+      --terakota: #C84B24;
+      --terakota-gelap: #A33918;
+      --terakota-muda: #FDECE6;
+      --daun: #1E6B43;
+      --daun-gelap: #155132;
+      --daun-muda: #E7F4EC;
+      --border-halus: #E7D9C9;
+      --border-tegas: #D5C2AC;
+      --bayangan-kartu: 0 4px 14px rgba(31, 25, 22, 0.06);
+      --bayangan-angkat: 0 10px 24px rgba(200, 75, 36, 0.16);
+      --radius-kartu: 14px;
+      --radius-besar: 18px;
+      --radius-kapsul: 999px;
+      --font-utama: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-halaman);
+      color: var(--teks-utama);
+      font-family: var(--font-utama);
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      padding: 0 0 96px 0;
+      background-color: var(--bg-halaman);
+      color: var(--teks-utama);
+      font-family: var(--font-utama);
+      font-size: 15px;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, p, ul, ol, figure, blockquote {
+      margin: 0;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .kontainer {
+      width: 100%;
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    .tersembunyi {
+      display: none !important;
+    }
+
+    /* =====================================================================
+       1. HEADER ATAS BERSIH & JELAS
+       ===================================================================== */
+    .header-utama {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background-color: rgba(251, 246, 239, 0.96);
+      border-bottom: 1px solid var(--border-halus);
+      box-shadow: 0 2px 10px rgba(31, 25, 22, 0.04);
+    }
+
+    .header-isi {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 66px;
+      padding: 8px 0;
+    }
+
+    .brand-blok {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .brand-ikon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--terakota), #DF653B);
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 17px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px rgba(200, 75, 36, 0.25);
+    }
+
+    .brand-teks {
+      min-width: 0;
+    }
+
+    .brand-baris-atas {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .nama-rm {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--teks-utama);
+      letter-spacing: -0.01em;
+    }
+
+    .badge-langsung {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 9px;
+      border-radius: var(--radius-kapsul);
+      background-color: var(--daun-muda);
+      color: var(--daun-gelap);
+      border: 1px solid #BCE0CA;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .sub-brand {
+      font-size: 12px;
+      color: var(--teks-sekunder);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .tombol-keranjang-header {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--daun-gelap);
+      background-color: var(--daun);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 700;
+      flex-shrink: 0;
+      box-shadow: 0 3px 10px rgba(30, 107, 67, 0.2);
+      transition: background-color 0.15s ease, transform 0.12s ease;
+    }
+
+    .tombol-keranjang-header:hover {
+      background-color: var(--daun-gelap);
+    }
+
+    .tombol-keranjang-header:active {
+      transform: scale(0.98);
+    }
+
+    .badge-jumlah-header {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 22px;
+      height: 22px;
+      padding: 0 6px;
+      border-radius: var(--radius-kapsul);
+      background-color: #FFFFFF;
+      color: var(--daun-gelap);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    /* =====================================================================
+       2. HERO SINGKAT HANGAT & INFORMASI LOKASI / KONTAK / JAM BUKA
+       ===================================================================== */
+    .hero-bagian {
+      padding: 20px 0 12px;
+    }
+
+    .hero-kartu {
+      background: linear-gradient(135deg, #FFFFFF 0%, #FDF5EA 100%);
+      border: 1px solid var(--border-halus);
+      border-radius: var(--radius-besar);
+      padding: 20px;
+      box-shadow: var(--bayangan-kartu);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .hero-label {
+      display: inline-block;
+      padding: 4px 11px;
+      border-radius: var(--radius-kapsul);
+      background-color: var(--terakota-muda);
+      color: var(--terakota-gelap);
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .hero-judul {
+      font-size: 24px;
+      font-weight: 800;
+      line-height: 1.22;
+      color: var(--teks-utama);
+      letter-spacing: -0.02em;
+    }
+
+    .hero-judul span {
+      color: var(--terakota);
+    }
+
+    .hero-deskripsi {
+      margin-top: 8px;
+      font-size: 14px;
+      color: var(--teks-sekunder);
+      line-height: 1.55;
+    }
+
+    .hero-aksi {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .btn-utama {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 11px 18px;
+      border-radius: 12px;
+      border: 1px solid var(--terakota-gelap);
+      background-color: var(--terakota);
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 700;
+      box-shadow: var(--bayangan-angkat);
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-utama:hover {
+      background-color: var(--terakota-gelap);
+    }
+
+    .btn-sekunder {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 11px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border-tegas);
+      background-color: #FFFFFF;
+      color: var(--teks-utama);
+      font-size: 14px;
+      font-weight: 700;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-sekunder:hover {
+      background-color: var(--bg-krem-lembut);
+      border-color: var(--terakota);
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .info-kotak {
+      background-color: #FFFFFF;
+      border: 1px solid var(--border-halus);
+      border-radius: var(--radius-kartu);
+      padding: 12px 14px;
+    }
+
+    .info-judul {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--terakota-gelap);
+      margin-bottom: 3px;
+    }
+
+    .info-nilai {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--teks-utama);
+      line-height: 1.45;
+    }
+
+    .info-catatan {
+      font-size: 12px;
+      color: var(--teks-sekunder);
+      margin-top: 2px;
+    }
+
+    /* =====================================================================
+       3. BARIS PENCARIAN & FILTER KATEGORI KAPSUL
+       ===================================================================== */
+    .kontrol-menu-blok {
+      margin-top: 18px;
+      background-color: var(--bg-kartu);
+      border: 1px solid var(--border-halus);
+      border-radius: var(--radius-besar);
+      padding: 14px;
+      box-shadow: var(--bayangan-kartu);
+    }
+
+    .pencarian-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .ikon-cari {
+      position: absolute;
+      left: 14px;
+      font-size: 15px;
+      color: var(--teks-redup);
+      pointer-events: none;
+    }
+
+    .input-cari {
+      width: 100%;
+      padding: 11px 38px 11px 40px;
+      border-radius: 12px;
+      border: 1px solid var(--border-tegas);
+      background-color: #FFFDFB;
+      color: var(--teks-utama);
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .input-cari:focus {
+      border-color: var(--terakota);
+      box-shadow: 0 0 0 3px rgba(200, 75, 36, 0.14);
+    }
+
+    .btn-hapus-cari {
+      position: absolute;
+      right: 10px;
+      width: 24px;
+      height: 24px;
+      border-radius: var(--radius-kapsul);
+      border: none;
+      background-color: var(--bg-krem-aksen);
+      color: var(--teks-utama);
+      font-size: 12px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .kategori-list {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 12px 0 4px;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .kategori-list::-webkit-scrollbar {
+      display: none;
+    }
+
+    .chip-kategori {
+      flex-shrink: 0;
+      padding: 8px 15px;
+      border-radius: var(--radius-kapsul);
+      border: 1px solid var(--border-tegas);
+      background-color: var(--bg-krem-lembut);
+      color: var(--teks-utama);
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .chip-kategori:hover {
+      border-color: var(--terakota);
+      background-color: var(--terakota-muda);
+      color: var(--terakota-gelap);
+    }
+
+    .chip-kategori.aktif {
+      background-color: var(--terakota);
+      border-color: var(--terakota-gelap);
+      color: #FFFFFF;
+      box-shadow: 0 3px 10px rgba(200, 75, 36, 0.24);
+    }
+
+    .bar-info-filter {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border-halus);
+      font-size: 12.5px;
+      color: var(--teks-sekunder);
+    }
+
+    .teks-penyesuaian {
+      background-color: var(--bg-krem-lembut);
+      color: var(--teks-sekunder);
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+
+    /* =====================================================================
+       4. KELOMPOK & KARTU MENU (MENU CARD) BERBENTUK KOTAK RAPI
+       ===================================================================== */
+    .daftar-kategori-wrap {
+      margin-top: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .seksi-kategori {
+      background-color: transparent;
+    }
+
+    .kepala-kategori {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 9px;
+      margin-bottom: 13px;
+      border-bottom: 2px solid var(--border-halus);
+      position: relative;
+    }
+
+    .kepala-kategori::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -2px;
+      width: 68px;
+      height: 2px;
+      background-color: var(--terakota);
+    }
+
+    .judul-kategori {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--teks-utama);
+      letter-spacing: -0.01em;
+    }
+
+    .jumlah-item-kategori {
+      padding: 3px 10px;
+      border-radius: var(--radius-kapsul);
+      background-color: var(--bg-krem-aksen);
+      color: var(--teks-utama);
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .grid-menu {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 13px;
+    }
+
+    .kartu-menu {
+      background-color: var(--bg-kartu);
+      border: 1px solid var(--border-halus);
+      border-radius: var(--radius-kartu);
+      padding: 14px 16px;
+      box-shadow: var(--bayangan-kartu);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+
+    .kartu-menu:hover {
+      border-color: #D9B89C;
+      box-shadow: 0 8px 20px rgba(31, 25, 22, 0.08);
+      transform: translateY(-1px);
+    }
+
+    .kartu-menu.di-keranjang {
+      border-color: #93C9AA;
+      background-color: #FDFFFE;
+    }
+
+    .badge-lauk {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background-color: var(--daun-muda);
+      color: var(--daun-gelap);
+      font-size: 11px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .nama-menu {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--teks-utama);
+      line-height: 1.32;
+    }
+
+    .deskripsi-menu {
+      margin-top: 4px;
+      font-size: 13px;
+      color: var(--teks-sekunder);
+      line-height: 1.45;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .bawah-kartu-menu {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 11px;
+      border-top: 1px solid #F2E9DE;
+    }
+
+    .harga-menu {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--terakota);
+      letter-spacing: -0.01em;
+    }
+
+    .btn-tambah-menu {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--terakota-gelap);
+      background-color: var(--terakota);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 2px 8px rgba(200, 75, 36, 0.22);
+      transition: background-color 0.14s ease, transform 0.1s ease;
+    }
+
+    .btn-tambah-menu:hover {
+      background-color: var(--terakota-gelap);
+    }
+
+    .btn-tambah-menu:active {
+      transform: scale(0.97);
+    }
+
+    .kontrol-qty-kartu {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px;
+      border-radius: 11px;
+      background-color: var(--daun-muda);
+      border: 1px solid #B7DEC7;
+    }
+
+    .btn-qty {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: 1px solid #A8D4BA;
+      background-color: #FFFFFF;
+      color: var(--daun-gelap);
+      font-size: 15px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+    }
+
+    .btn-qty.plus {
+      background-color: var(--daun);
+      border-color: var(--daun-gelap);
+      color: #FFFFFF;
+    }
+
+    .btn-qty.plus:hover {
+      background-color: var(--daun-gelap);
+    }
+
+    .angka-qty {
+      min-width: 24px;
+      text-align: center;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--daun-gelap);
+    }
+
+    .kartu-kosong {
+      background-color: var(--bg-kartu);
+      border: 1px dashed var(--border-tegas);
+      border-radius: var(--radius-besar);
+      padding: 32px 20px;
+      text-align: center;
+      margin-top: 16px;
+    }
+
+    /* =====================================================================
+       5. PANEL KERANJANG & CHECKOUT LANGSUNG DI HALAMAN (TANPA WHATSAPP)
+       ===================================================================== */
+    .blok-section-halaman {
+      margin-top: 30px;
+      background-color: var(--bg-kartu);
+      border: 1px solid var(--border-halus);
+      border-radius: var(--radius-besar);
+      padding: 18px;
+      box-shadow: var(--bayangan-kartu);
+    }
+
+    .kepala-section {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-halus);
+    }
+
+    .sub-judul-kecil {
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--terakota-gelap);
+      margin-bottom: 3px;
+    }
+
+    .judul-section {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--teks-utama);
+    }
+
+    .checkout-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      margin-top: 16px;
+    }
+
+    .panel-kotak {
+      background-color: #FFFDFB;
+      border: 1px solid var(--border-halus);
+      border-radius: var(--radius-kartu);
+      padding: 15px;
+    }
+
+    .judul-panel {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--teks-utama);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .daftar-item-keranjang {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .item-keranjang-baris {
+      background-color: #FFFFFF;
+      border: 1px solid var(--border-halus);
+      border-radius: 12px;
+      padding: 11px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .item-keranjang-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .item-keranjang-nama {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--teks-utama);
+    }
+
+    .item-keranjang-sub {
+      font-size: 12px;
+      color: var(--teks-sekunder);
+      margin-top: 2px;
+    }
+
+    .item-keranjang-subtotal {
+      font-weight: 800;
+      color: var(--terakota);
+    }
+
+    .item-keranjang-aksi {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .btn-hapus-item {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid #F1C9BE;
+      background-color: var(--terakota-muda);
+      color: var(--terakota-gelap);
+      font-size: 12px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-teks-bahaya {
+      border: none;
+      background: transparent;
+      color: var(--terakota-gelap);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 8px;
+    }
+
+    .btn-teks-bahaya:hover {
+      background-color: var(--terakota-muda);
+    }
+
+    .form-grup {
+      margin-bottom: 13px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--teks-utama);
+      margin-bottom: 5px;
+    }
+
+    .wajib {
+      color: var(--terakota);
+    }
+
+    .form-input, .form-textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 11px;
+      border: 1px solid var(--border-tegas);
+      background-color: #FFFFFF;
+      color: var(--teks-utama);
+      font-size: 14px;
+      outline: none;
+    }
+
+    .form-input:focus, .form-textarea:focus {
+      border-color: var(--terakota);
+      box-shadow: 0 0 0 3px rgba(200, 75, 36, 0.14);
+    }
+
+    .pilihan-tipe-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .pilihan-tipe-kartu {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 10px 12px;
+      border-radius: 11px;
+      border: 1px solid var(--border-tegas);
+      background-color: #FFFFFF;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--teks-utama);
+      cursor: pointer;
+    }
+
+    .pilihan-tipe-kartu input {
+      accent-color: var(--daun);
+      width: 16px;
+      height: 16px;
+      margin: 0;
+      flex-shrink: 0;
+    }
+
+    .ringkasan-bayar {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border-tegas);
+    }
+
+    .baris-ringkasan {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13.5px;
+      color: var(--teks-sekunder);
+      margin-bottom: 6px;
+    }
+
+    .baris-total {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--teks-utama);
+      padding-top: 8px;
+      border-top: 1px solid var(--border-halus);
+    }
+
+    .baris-total .nominal-total {
+      color: var(--terakota);
+      font-size: 19px;
+    }
+
+    .btn-buat-pesanan {
+      width: 100%;
+      margin-top: 14px;
+      padding: 13px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--terakota-gelap);
+      background-color: var(--terakota);
+      color: #FFFFFF;
+      font-size: 15px;
+      font-weight: 800;
+      box-shadow: var(--bayangan-angkat);
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn-buat-pesanan:hover {
+      background-color: var(--terakota-gelap);
+    }
+
+    .btn-buat-pesanan:active {
+      transform: scale(0.99);
+    }
+
+    .pesan-validasi {
+      margin-bottom: 12px;
+      padding: 10px 12px;
+      border-radius: 11px;
+      background-color: var(--terakota-muda);
+      border: 1px solid #F0B6A5;
+      color: var(--terakota-gelap);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    /* =====================================================================
+       6. BUKTI / STRUK PESANAN LANGSUNG DI HALAMAN
+       ===================================================================== */
+    .daftar-struk-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .kartu-struk {
+      background-color: #FFFDFB;
+      border: 1px solid var(--border-tegas);
+      border-radius: var(--radius-kartu);
+      padding: 15px;
+      box-shadow: 0 3px 10px rgba(31, 25, 22, 0.05);
+    }
+
+    .struk-kepala {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 10px;
+      border-bottom: 1px dashed var(--border-tegas);
+    }
+
+    .kode-pesanan-pill {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background-color: var(--daun-muda);
+      color: var(--daun-gelap);
+      border: 1px solid #B7DEC7;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .status-tercatat {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: var(--radius-kapsul);
+      background-color: var(--bg-krem-lembut);
+      color: var(--teks-utama);
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    .struk-meta {
+      margin-top: 10px;
+      font-size: 13px;
+      color: var(--teks-sekunder);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .struk-meta strong {
+      color: var(--teks-utama);
+    }
+
+    .struk-rincian {
+      margin-top: 12px;
+      background-color: #FFFFFF;
+      border: 1px solid var(--border-halus);
+      border-radius: 11px;
+      padding: 10px 12px;
+    }
+
+    .struk-item-baris {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13px;
+      padding: 4px 0;
+      border-bottom: 1px solid #F5EDE2;
+    }
+
+    .struk-item-baris:last-of-type {
+      border-bottom: none;
+    }
+
+    .struk-total-baris {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border-tegas);
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--teks-utama);
+    }
+
+    .struk-total-baris span:last-child {
+      color: var(--terakota);
+    }
+
+    .struk-catatan-rm {
+      margin-top: 10px;
+      padding: 9px 11px;
+      border-radius: 10px;
+      background-color: var(--bg-krem-lembut);
+      font-size: 12px;
+      color: var(--teks-sekunder);
+    }
+
+    .struk-aksi-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .btn-kecil-aksi {
+      padding: 7px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border-tegas);
+      background-color: #FFFFFF;
+      color: var(--teks-utama);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .btn-kecil-aksi:hover {
+      background-color: var(--bg-krem-lembut);
+      border-color: var(--terakota);
+    }
+
+    .btn-kecil-aksi.hijau {
+      background-color: var(--daun-muda);
+      border-color: #B4DBC4;
+      color: var(--daun-gelap);
+    }
+
+    .notifikasi-salin {
+      margin-top: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--daun-gelap);
+    }
+
+    /* =====================================================================
+       7. FOOTER INFORMASI RUMAH MAKAN
+       ===================================================================== */
+    .footer-rm {
+      margin-top: 32px;
+      background-color: #241C17;
+      color: #F7EFE5;
+      border-top: 4px solid var(--terakota);
+      padding: 26px 0;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .footer-judul {
+      font-size: 17px;
+      font-weight: 800;
+      color: #FFFFFF;
+      margin-bottom: 6px;
+    }
+
+    .footer-label {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #F4A98E;
+      margin-bottom: 4px;
+    }
+
+    .footer-teks {
+      font-size: 13px;
+      color: #E5D9CA;
+      line-height: 1.5;
+    }
+
+    .footer-bawah {
+      padding-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: #C7B8A7;
+    }
+
+    /* =====================================================================
+       8. BAR KERANJANG MELAYANG DI BAWAH & MODAL STRUK INSTAN
+       ===================================================================== */
+    .bar-keranjang-bawah {
+      position: fixed;
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+      z-index: 40;
+      max-width: 780px;
+      margin: 0 auto;
+      background-color: #241C17;
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 16px;
+      padding: 11px 14px;
+      box-shadow: 0 12px 28px rgba(20, 14, 10, 0.34);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .bar-bawah-kiri {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .bulat-jumlah-bawah {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background-color: var(--terakota);
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .bar-bawah-label {
+      font-size: 11px;
+      color: #DFD1C2;
+    }
+
+    .bar-bawah-nominal {
+      font-size: 15px;
+      font-weight: 800;
+      color: #FFFFFF;
+    }
+
+    .btn-lihat-keranjang-bawah {
+      padding: 10px 14px;
+      border-radius: 11px;
+      border: 1px solid #3C9A67;
+      background-color: var(--daun);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 800;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .btn-lihat-keranjang-bawah:hover {
+      background-color: var(--daun-gelap);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background-color: rgba(24, 18, 14, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-kotak {
+      width: 100%;
+      max-width: 520px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background-color: #FFFFFF;
+      border: 1px solid var(--border-tegas);
+      border-radius: var(--radius-besar);
+      padding: 20px;
+      box-shadow: 0 20px 44px rgba(20, 14, 10, 0.35);
+    }
+
+    .modal-atas {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-halus);
+    }
+
+    .modal-judul {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--teks-utama);
+    }
+
+    .btn-tutup-modal {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid var(--border-tegas);
+      background-color: var(--bg-krem-lembut);
+      color: var(--teks-utama);
+      font-size: 15px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* =====================================================================
+       RESPONSIF TABLET & DESKTOP
+       ===================================================================== */
+    @media (min-width: 640px) {
+      .kontainer {
+        padding: 0 22px;
+      }
+
+      .hero-kartu {
+        padding: 24px;
+      }
+
+      .hero-judul {
+        font-size: 28px;
+      }
+
+      .info-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .grid-menu {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+      }
+
+      .daftar-struk-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .footer-grid {
+        grid-template-columns: 1.3fr 1fr 1fr;
+      }
+    }
+
+    @media (min-width: 900px) {
+      .checkout-grid {
+        grid-template-columns: 1.05fr 0.95fr;
+        align-items: start;
+      }
+    }
+
+    @media print {
+      .header-utama,
+      .hero-bagian,
+      .kontrol-menu-blok,
+      #daftar-menu,
+      #keranjang-checkout,
+      .footer-rm,
+      .bar-keranjang-bawah,
+      .modal-backdrop,
+      .struk-aksi-bar {
+        display: none !important;
+      }
+
+      body {
+        padding: 0;
+        background: #FFFFFF;
+      }
+
+      .blok-section-halaman {
+        margin: 0;
+        border: none;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- =====================================================================
+       1. HEADER ATAS
+       ===================================================================== -->
+  <header class="header-utama">
+    <div class="kontainer header-isi">
+      <div class="brand-blok">
+        <div class="brand-ikon" aria-hidden="true">MN</div>
+        <div class="brand-teks">
+          <div class="brand-baris-atas">
+            <span class="nama-rm">Rumah Makan Mas Nono</span>
+            <span class="badge-langsung">● Pesan Langsung • Tanpa WA</span>
+          </div>
+          <p class="sub-brand">Pandau Jaya, Siak Hulu, Kampar • 0821-6954-1655</p>
+        </div>
+      </div>
+
+      <button
+        type="button"
+        class="tombol-keranjang-header"
+        onclick="gulirKeKeranjang()"
+        aria-label="Lihat Keranjang Pesanan"
+      >
+        <span>Keranjang</span>
+        <span id="jumlahKeranjangHeader" class="badge-jumlah-header">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       2. HERO SINGKAT HANGAT & INFO ALAMAT / KONTAK / JAM BUKA
+       ===================================================================== -->
+  <section class="hero-bagian">
+    <div class="kontainer">
+      <div class="hero-kartu">
+        <div>
+          <span class="hero-label">Hidangan Hangat Rumahan • Pemesanan Langsung di Halaman</span>
+          <h1 class="hero-judul">
+            Menu Lezat <span>Rumah Makan Mas Nono</span>
+          </h1>
+          <p class="hero-deskripsi">
+            Pilih menu favorit Anda dari Paket Hemat, Nasi Goreng, Mie Tek-Tek, Mie Tiaw, Mie Hun, hingga Ayam, Nila &amp; Lele.
+            Susun pesanan di keranjang lalu buat bukti pesanan langsung di halaman ini tanpa keluar ke WhatsApp.
+          </p>
+
+          <div class="hero-aksi">
+            <a href="#daftar-menu" class="btn-utama">Pilih Menu Sekarang</a>
+            <button type="button" class="btn-sekunder" onclick="gulirKeKeranjang()">
+              Buka Keranjang &amp; Checkout
+            </button>
+          </div>
+        </div>
+
+        <div class="info-grid">
+          <div class="info-kotak">
+            <p class="info-judul">Alamat Rumah Makan</p>
+            <p class="info-nilai">Jl. Kopkar Raya, Pandau Jaya, Kec. Siak Hulu, Kabupaten Kampar, Riau 28284</p>
+          </div>
+
+          <div class="info-kotak">
+            <p class="info-judul">Nomor HP / Kontak</p>
+            <p class="info-nilai">0821-6954-1655</p>
+            <p class="info-catatan">Pemesanan tercatat langsung di website ini</p>
+          </div>
+
+          <div class="info-kotak">
+            <p class="info-judul">Jam Buka</p>
+            <p class="info-nilai">Setiap Hari: 10.00 – 22.00 WIB</p>
+            <p class="info-catatan">Harga &amp; paket dapat disesuaikan kondisi warung</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       3. BARIS PENCARIAN & FILTER KATEGORI KAPSUL
+       ===================================================================== -->
+  <section class="kontainer" aria-label="Pencarian dan Filter Kategori">
+    <div class="kontrol-menu-blok">
+      <div class="pencarian-wrap">
+        <span class="ikon-cari" aria-hidden="true">🔍</span>
+        <input
+          id="inputCariMenu"
+          type="search"
+          class="input-cari"
+          placeholder="Cari nama menu (contoh: Paket A, Nasi Goreng, Mie Tek-Tek, Lele)..."
+          oninput="tanganiCari(this.value)"
+        />
+        <button
+          id="btnHapusCari"
+          type="button"
+          class="btn-hapus-cari tersembunyi"
+          onclick="bersihkanCari()"
+          aria-label="Hapus kata kunci pencarian"
+        >
+          ✕
+        </button>
+      </div>
+
+      <div id="wadahChipKategori" class="kategori-list" role="tablist" aria-label="Kategori Menu"></div>
+
+      <div class="bar-info-filter">
+        <span id="infoHasilFilter">Menampilkan seluruh menu</span>
+        <span class="teks-penyesuaian">* Harga &amp; paket dapat disesuaikan</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       4. DAFTAR MENU BERBENTUK KARTU KOTAK RAPI
+       ===================================================================== -->
+  <main id="daftar-menu" class="kontainer">
+    <div id="wadahKelompokMenu" class="daftar-kategori-wrap"></div>
+
+    <div id="kotakKosongMenu" class="kartu-kosong tersembunyi">
+      <p class="nama-menu">Menu tidak ditemukan</p>
+      <p class="deskripsi-menu" style="margin-top: 6px; -webkit-line-clamp: unset;">
+        Coba kata kunci lain atau pilih kategori "Semua" untuk melihat seluruh hidangan.
+      </p>
+      <div style="margin-top: 14px;">
+        <button type="button" class="btn-utama" onclick="resetFilterMenu()">Tampilkan Semua Menu</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- =====================================================================
+       5. KERANJANG & FORM PEMESANAN LANGSUNG DI HALAMAN (TANPA WA)
+       ===================================================================== -->
+  <section id="keranjang-checkout" class="kontainer">
+    <div class="blok-section-halaman">
+      <div class="kepala-section">
+        <div>
+          <p class="sub-judul-kecil">Pemesanan Langsung di Halaman</p>
+          <h2 class="judul-section">Keranjang &amp; Buat Pesanan</h2>
+        </div>
+        <span class="badge-langsung">Tanpa WhatsApp • Instan di Web</span>
+      </div>
+
+      <div class="checkout-grid">
+        <!-- Kolom Kiri: Daftar Item di Keranjang -->
+        <div class="panel-kotak">
+          <div class="judul-panel">
+            <span>Item di Keranjang</span>
+            <button
+              id="btnKosongkanKeranjang"
+              type="button"
+              class="btn-teks-bahaya tersembunyi"
+              onclick="kosongkanKeranjang()"
+            >
+              Kosongkan
+            </button>
+          </div>
+
+          <div id="wadahItemKeranjang" class="daftar-item-keranjang"></div>
+
+          <div class="ringkasan-bayar">
+            <div class="baris-ringkasan">
+              <span>Jumlah Porsi</span>
+              <strong id="ringkasanJumlahPorsi">0 porsi</strong>
+            </div>
+            <div class="baris-total">
+              <span>Total Pesanan</span>
+              <span id="ringkasanTotalHarga" class="nominal-total">Rp 0</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kolom Kanan: Form Pemesanan Langsung -->
+        <div class="panel-kotak">
+          <div class="judul-panel">
+            <span>Data Pemesan &amp; Catatan</span>
+          </div>
+
+          <div id="pesanValidasiForm" class="pesan-validasi tersembunyi" role="alert"></div>
+
+          <form id="formBuatPesanan" onsubmit="buatPesananLangsung(event)" novalidate>
+            <div class="form-grup">
+              <label for="namaPemesan" class="form-label">
+                Nama Pemesan <span class="wajib">*</span>
+              </label>
+              <input
+                id="namaPemesan"
+                type="text"
+                class="form-input"
+                placeholder="Masukkan nama Anda"
+                required
+              />
+            </div>
+
+            <div class="form-grup">
+              <label for="hpPemesan" class="form-label">
+                No. HP Pemesan <span class="wajib">*</span>
+              </label>
+              <input
+                id="hpPemesan"
+                type="tel"
+                class="form-input"
+                placeholder="Contoh: 0812-3456-7890"
+                required
+              />
+            </div>
+
+            <div class="form-grup">
+              <span class="form-label">Tipe Pesanan</span>
+              <div class="pilihan-tipe-list">
+                <label class="pilihan-tipe-kartu">
+                  <input
+                    type="radio"
+                    name="tipePesanan"
+                    value="Makan di Tempat"
+                    checked
+                    onchange="perbaruiFieldAlamat()"
+                  />
+                  <span>Makan di Tempat</span>
+                </label>
+
+                <label class="pilihan-tipe-kartu">
+                  <input
+                    type="radio"
+                    name="tipePesanan"
+                    value="Ambil Sendiri"
+                    onchange="perbaruiFieldAlamat()"
+                  />
+                  <span>Ambil Sendiri</span>
+                </label>
+
+                <label class="pilihan-tipe-kartu">
+                  <input
+                    type="radio"
+                    name="tipePesanan"
+                    value="Antar ke Alamat"
+                    onchange="perbaruiFieldAlamat()"
+                  />
+                  <span>Antar ke Alamat</span>
+                </label>
+              </div>
+            </div>
+
+            <div id="grupAlamatAntar" class="form-grup tersembunyi">
+              <label for="alamatAntar" class="form-label">
+                Alamat Pengantaran <span class="wajib">*</span>
+              </label>
+              <input
+                id="alamatAntar"
+                type="text"
+                class="form-input"
+                placeholder="Contoh: Jl. Kopkar Raya, Pandau Jaya..."
+              />
+            </div>
+
+            <div class="form-grup">
+              <label for="catatanPedas" class="form-label">
+                Catatan / Level Pedas
+              </label>
+              <textarea
+                id="catatanPedas"
+                rows="2"
+                class="form-textarea"
+                placeholder="Contoh: Pedas sedang, sambal dipisah, tidak pakai sayur..."
+              ></textarea>
+            </div>
+
+            <button type="submit" class="btn-buat-pesanan">
+              Buat Pesanan Sekarang
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       6. BUKTI / STRUK PESANAN LANGSUNG DI HALAMAN
+       ===================================================================== -->
+  <section id="bukti-pesanan" class="kontainer">
+    <div class="blok-section-halaman">
+      <div class="kepala-section">
+        <div>
+          <p class="sub-judul-kecil">Tercatat Otomatis di Halaman Ini</p>
+          <h2 class="judul-section">Bukti / Struk Pesanan</h2>
+        </div>
+        <button
+          id="btnHapusSemuaStruk"
+          type="button"
+          class="btn-teks-bahaya tersembunyi"
+          onclick="hapusSemuaStruk()"
+        >
+          Hapus Semua Struk
+        </button>
+      </div>
+
+      <div id="wadahDaftarStruk" class="daftar-struk-grid"></div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       7. FOOTER INFORMASI RUMAH MAKAN
+       ===================================================================== -->
+  <footer class="footer-rm">
+    <div class="kontainer">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-judul">Rumah Makan Mas Nono</p>
+          <p class="footer-teks">
+            Sajian hangat harian untuk keluarga dan pelanggan sekitar Pandau Jaya.
+            Pemesanan langsung di halaman ini tanpa mengarahkan ke WhatsApp.
+          </p>
+        </div>
+
+        <div>
+          <p class="footer-label">Alamat</p>
+          <p class="footer-teks">
+            Jl. Kopkar Raya, Pandau Jaya, Kec. Siak Hulu, Kabupaten Kampar, Riau 28284
+          </p>
+        </div>
+
+        <div>
+          <p class="footer-label">Kontak &amp; Jam Buka</p>
+          <p class="footer-teks">No. HP: 0821-6954-1655</p>
+          <p class="footer-teks">Buka Setiap Hari: 10.00 – 22.00 WIB</p>
+        </div>
+      </div>
+
+      <div class="footer-bawah">
+        <span>© <span id="tahunFooter"></span> Rumah Makan Mas Nono</span>
+        <span>Harga &amp; paket dapat disesuaikan kondisi warung</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       8. BAR KERANJANG MELAYANG DI BAWAH & MODAL STRUK INSTAN
+       ===================================================================== -->
+  <div id="barKeranjangMelayang" class="bar-keranjang-bawah tersembunyi" role="region" aria-label="Ringkasan Keranjang">
+    <div class="bar-bawah-kiri">
+      <div id="jumlahBawahBulat" class="bulat-jumlah-bawah">0</div>
+      <div>
+        <div class="bar-bawah-label">Total Keranjang Sementara</div>
+        <div id="nominalBawahTeks" class="bar-bawah-nominal">Rp 0</div>
+      </div>
+    </div>
+
+    <button type="button" class="btn-lihat-keranjang-bawah" onclick="gulirKeKeranjang()">
+      Lihat Keranjang &amp; Pesan
+    </button>
+  </div>
+
+  <div id="modalStrukInstan" class="modal-backdrop tersembunyi" role="dialog" aria-modal="true" aria-labelledby="judulModalStruk">
+    <div class="modal-kotak" onclick="event.stopPropagation()">
+      <div class="modal-atas">
+        <div>
+          <p class="sub-judul-kecil">Pesanan Berhasil Dibuat</p>
+          <h3 id="judulModalStruk" class="modal-judul">Bukti Pesanan Mas Nono</h3>
+        </div>
+        <button type="button" class="btn-tutup-modal" onclick="tutupModalStruk()" aria-label="Tutup Struk">✕</button>
+      </div>
+
+      <div id="isiModalStruk" style="margin-top: 14px;"></div>
+
+      <div class="struk-aksi-bar" style="margin-top: 16px;">
+        <button type="button" class="btn-utama" style="flex: 1; padding: 10px 14px; font-size: 13.5px;" onclick="buatPesananBaru()">
+          Buat Pesanan Baru
+        </button>
+        <button type="button" class="btn-sekunder" style="padding: 10px 14px; font-size: 13.5px;" onclick="tutupModalStruk()">
+          Lihat di Halaman
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       JAVASCRIPT MURNI: KATALOG, FILTER, KERANJANG, CHECKOUT & STRUK
+       ===================================================================== -->
+  <script>
+    const KATEGORI_LIST = [
+      { id: 'Semua', label: 'Semua' },
+      { id: 'Paket Hemat', label: 'Paket Hemat' },
+      { id: 'Nasi Goreng', label: 'Nasi Goreng' },
+      { id: 'Mie Tek-Tek', label: 'Mie Tek-Tek' },
+      { id: 'Mie Tiaw', label: 'Mie Tiaw' },
+      { id: 'Mie Hun', label: 'Mie Hun' },
+      { id: 'Ayam, Nila & Lele', label: 'Ayam, Nila & Lele' },
+    ];
+
+    const MENU_DATA = [
+      // PAKET HEMAT (Paket A - D)
+      { id: 'pkt-a', nama: 'Paket A: Ayam + Nasi + Teh Es', kategori: 'Paket Hemat', harga: 21000, deskripsi: 'Ayam hangat, nasi putih pulen, dan teh es segar.' },
+      { id: 'pkt-b', nama: 'Paket B: Ayam + Nasi Goreng + Teh Es', kategori: 'Paket Hemat', harga: 30000, deskripsi: 'Ayam, nasi goreng bumbu khas Mas Nono, dan teh es.' },
+      { id: 'pkt-c', nama: 'Paket C: Lele + Nasi + Teh Es', kategori: 'Paket Hemat', harga: 20000, deskripsi: 'Lele goreng renyah, nasi putih hangat, dan teh es.' },
+      { id: 'pkt-d', nama: 'Paket D: Nasi Goreng / Mie Tek-Tek + Teh Es', kategori: 'Paket Hemat', harga: 15000, deskripsi: 'Pilihan nasi goreng atau mie tek-tek lengkap dengan teh es.' },
+
+      // NASI GORENG
+      { id: 'ng-biasa', nama: 'Nasi Goreng Biasa', kategori: 'Nasi Goreng', harga: 12000, deskripsi: 'Nasi goreng hangat bumbu khas Mas Nono yang gurih.' },
+      { id: 'ng-bakso', nama: 'Nasi Goreng Bakso', kategori: 'Nasi Goreng', harga: 17000, deskripsi: 'Nasi goreng dengan irisan bakso kenyal nikmat.' },
+      { id: 'ng-sosis', nama: 'Nasi Goreng Sosis', kategori: 'Nasi Goreng', harga: 17000, deskripsi: 'Nasi goreng berpadu potongan sosis gurih.' },
+      { id: 'ng-nugget', nama: 'Nasi Goreng Nugget', kategori: 'Nasi Goreng', harga: 17000, deskripsi: 'Nasi goreng dengan potongan nugget renyah.' },
+      { id: 'ng-teri', nama: 'Nasi Goreng Teri', kategori: 'Nasi Goreng', harga: 17000, deskripsi: 'Nasi goreng dengan ikan teri garing dan gurih.' },
+      { id: 'ng-ati', nama: 'Nasi Goreng Ati', kategori: 'Nasi Goreng', harga: 17000, deskripsi: 'Nasi goreng dengan potongan ati berbumbu sedap.' },
+      { id: 'ng-ayam', nama: 'Nasi Goreng Ayam', kategori: 'Nasi Goreng', harga: 20000, deskripsi: 'Nasi goreng spesial dengan suwiran ayam hangat.' },
+      { id: 'ng-petai', nama: 'Nasi Goreng Petai', kategori: 'Nasi Goreng', harga: 17000, deskripsi: 'Nasi goreng dengan petai segar yang harum.' },
+
+      // MIE TEK-TEK
+      { id: 'mtt-biasa', nama: 'Mie Tek-Tek Biasa', kategori: 'Mie Tek-Tek', harga: 12000, deskripsi: 'Mie tek-tek hangat dimasak dengan bumbu khas.' },
+      { id: 'mtt-bakso', nama: 'Mie Tek-Tek Bakso', kategori: 'Mie Tek-Tek', harga: 17000, deskripsi: 'Mie tek-tek gurih dengan tambahan irisan bakso.' },
+      { id: 'mtt-sosis', nama: 'Mie Tek-Tek Sosis', kategori: 'Mie Tek-Tek', harga: 17000, deskripsi: 'Mie tek-tek lezat dengan potongan sosis.' },
+      { id: 'mtt-nugget', nama: 'Mie Tek-Tek Nugget', kategori: 'Mie Tek-Tek', harga: 17000, deskripsi: 'Mie tek-tek hangat dengan potongan nugget.' },
+      { id: 'mtt-teri', nama: 'Mie Tek-Tek Teri', kategori: 'Mie Tek-Tek', harga: 17000, deskripsi: 'Mie tek-tek dengan taburan ikan teri gurih.' },
+      { id: 'mtt-ati', nama: 'Mie Tek-Tek Ati', kategori: 'Mie Tek-Tek', harga: 17000, deskripsi: 'Mie tek-tek dengan potongan ati bumbu sedap.' },
+      { id: 'mtt-ayam', nama: 'Mie Tek-Tek Ayam', kategori: 'Mie Tek-Tek', harga: 23000, deskripsi: 'Mie tek-tek porsi mantap dengan daging ayam.' },
+
+      // MIE TIAW
+      { id: 'mt-biasa', nama: 'Mie Tiaw Biasa', kategori: 'Mie Tiaw', harga: 12000, deskripsi: 'Mie tiaw lembut dimasak hangat dengan bumbu rumahan.' },
+      { id: 'mt-bakso', nama: 'Mie Tiaw Bakso', kategori: 'Mie Tiaw', harga: 17000, deskripsi: 'Mie tiaw gurih dengan irisan bakso nikmat.' },
+      { id: 'mt-sosis', nama: 'Mie Tiaw Sosis', kategori: 'Mie Tiaw', harga: 17000, deskripsi: 'Mie tiaw hangat dengan tambahan sosis.' },
+      { id: 'mt-nugget', nama: 'Mie Tiaw Nugget', kategori: 'Mie Tiaw', harga: 17000, deskripsi: 'Mie tiaw dengan potongan nugget renyah.' },
+      { id: 'mt-teri', nama: 'Mie Tiaw Teri', kategori: 'Mie Tiaw', harga: 17000, deskripsi: 'Mie tiaw dengan ikan teri gurih.' },
+      { id: 'mt-ati', nama: 'Mie Tiaw Ati', kategori: 'Mie Tiaw', harga: 17000, deskripsi: 'Mie tiaw dengan potongan ati berbumbu.' },
+      { id: 'mt-ayam', nama: 'Mie Tiaw Ayam', kategori: 'Mie Tiaw', harga: 23000, deskripsi: 'Mie tiaw spesial dengan suwiran ayam.' },
+
+      // MIE HUN
+      { id: 'mh-biasa', nama: 'Mie Hun Biasa', kategori: 'Mie Hun', harga: 12000, deskripsi: 'Mie hun lembut hangat dengan bumbu gurih pas.' },
+      { id: 'mh-bakso', nama: 'Mie Hun Bakso', kategori: 'Mie Hun', harga: 17000, deskripsi: 'Mie hun sedap dengan irisan bakso.' },
+      { id: 'mh-sosis', nama: 'Mie Hun Sosis', kategori: 'Mie Hun', harga: 17000, deskripsi: 'Mie hun hangat dengan potongan sosis.' },
+      { id: 'mh-nugget', nama: 'Mie Hun Nugget', kategori: 'Mie Hun', harga: 17000, deskripsi: 'Mie hun gurih dengan potongan nugget.' },
+      { id: 'mh-teri', nama: 'Mie Hun Teri', kategori: 'Mie Hun', harga: 17000, deskripsi: 'Mie hun dengan ikan teri renyah gurih.' },
+      { id: 'mh-ati', nama: 'Mie Hun Ati', kategori: 'Mie Hun', harga: 17000, deskripsi: 'Mie hun dengan potongan ati berbumbu.' },
+      { id: 'mh-ayam', nama: 'Mie Hun Ayam', kategori: 'Mie Hun', harga: 23000, deskripsi: 'Mie hun nikmat dengan suwiran ayam hangat.' },
+
+      // AYAM, NILA & LELE
+      { id: 'ay-penyet', nama: 'Ayam Penyet', kategori: 'Ayam, Nila & Lele', harga: 18000, deskripsi: 'Ayam penyet gurih dengan sambal segar.' },
+      { id: 'ay-bakar', nama: 'Ayam Bakar', kategori: 'Ayam, Nila & Lele', harga: 19000, deskripsi: 'Ayam bakar manis gurih dengan bumbu meresap.' },
+      { id: 'nl-goreng', nama: 'Nila Goreng', kategori: 'Ayam, Nila & Lele', harga: 23000, deskripsi: 'Ikan nila goreng garing di luar dan lembut di dalam.' },
+      { id: 'nl-bakar', nama: 'Nila Bakar', kategori: 'Ayam, Nila & Lele', harga: 23000, deskripsi: 'Ikan nila bakar bumbu khas yang harum.' },
+      { id: 'll-pecel', nama: 'Pecel Lele', kategori: 'Ayam, Nila & Lele', harga: 17000, deskripsi: 'Lele goreng renyah dengan sambal dan lalapan.' },
+      { id: 'tahu-tempe', nama: 'Tahu & Tempe', kategori: 'Ayam, Nila & Lele', harga: 5000, labelTambahan: 'Lauk Tambahan', deskripsi: 'Tahu & tempe goreng hangat (harga dapat disesuaikan).' },
+      { id: 'ati-ampela', nama: 'Ati & Ampela', kategori: 'Ayam, Nila & Lele', harga: 7000, labelTambahan: 'Lauk Tambahan', deskripsi: 'Ati & ampela berbumbu gurih (harga dapat disesuaikan).' },
+    ];
+
+    const KEY_KERANJANG = 'rm_mas_nono_keranjang_v2';
+    const KEY_STRUK = 'rm_mas_nono_struk_v2';
+
+    let kategoriAktif = 'Semua';
+    let kataKunci = '';
+    let keranjang = [];
+    let daftarStruk = [];
+
+    function formatRupiah(nilai) {
+      return 'Rp ' + Number(nilai || 0).toLocaleString('id-ID');
+    }
+
+    function muatData(kunci, bawaan) {
+      try {
+        const mentah = localStorage.getItem(kunci);
+        if (!mentah) return bawaan;
+        const data = JSON.parse(mentah);
+        return Array.isArray(data) ? data : bawaan;
+      } catch (e) {
+        return bawaan;
+      }
+    }
+
+    function simpanData(kunci, data) {
+      try {
+        localStorage.setItem(kunci, JSON.stringify(data));
+      } catch (e) {
+        // Abaikan jika penyimpanan dibatasi browser
+      }
+    }
+
+    function escapeHtml(teks) {
+      return String(teks || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderChipKategori() {
+      const wadah = document.getElementById('wadahChipKategori');
+      wadah.innerHTML = '';
+
+      KATEGORI_LIST.forEach((kat) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.setAttribute('role', 'tab');
+        btn.setAttribute('aria-selected', kategoriAktif === kat.id ? 'true' : 'false');
+        btn.className = 'chip-kategori' + (kategoriAktif === kat.id ? ' aktif' : '');
+        btn.textContent = kat.label;
+        btn.onclick = () => {
+          kategoriAktif = kat.id;
+          renderChipKategori();
+          renderDaftarMenu();
+        };
+        wadah.appendChild(btn);
+      });
+    }
+
+    function tanganiCari(nilai) {
+      kataKunci = nilai.trim().toLowerCase();
+      document.getElementById('btnHapusCari').classList.toggle('tersembunyi', kataKunci.length === 0);
+      renderDaftarMenu();
+    }
+
+    function bersihkanCari() {
+      const input = document.getElementById('inputCariMenu');
+      input.value = '';
+      tanganiCari('');
+      input.focus();
+    }
+
+    function resetFilterMenu() {
+      kategoriAktif = 'Semua';
+      kataKunci = '';
+      document.getElementById('inputCariMenu').value = '';
+      document.getElementById('btnHapusCari').classList.add('tersembunyi');
+      renderChipKategori();
+      renderDaftarMenu();
+    }
+
+    function ambilQtyMenu(idMenu) {
+      const item = keranjang.find((x) => x.id === idMenu);
+      return item ? item.qty : 0;
+    }
+
+    function renderDaftarMenu() {
+      const wadah = document.getElementById('wadahKelompokMenu');
+      const kotakKosong = document.getElementById('kotakKosongMenu');
+      const infoFilter = document.getElementById('infoHasilFilter');
+
+      const tersaring = MENU_DATA.filter((m) => {
+        const cocokKat = kategoriAktif === 'Semua' || m.kategori === kategoriAktif;
+        const cocokKata =
+          !kataKunci ||
+          m.nama.toLowerCase().includes(kataKunci) ||
+          m.deskripsi.toLowerCase().includes(kataKunci) ||
+          m.kategori.toLowerCase().includes(kataKunci);
+        return cocokKat && cocokKata;
+      });
+
+      if (kategoriAktif === 'Semua' && !kataKunci) {
+        infoFilter.textContent = `Menampilkan seluruh menu (${tersaring.length} item)`;
+      } else {
+        const bagian = [];
+        if (kategoriAktif !== 'Semua') bagian.push(kategoriAktif);
+        if (kataKunci) bagian.push(`Cari: "${kataKunci}"`);
+        infoFilter.textContent = `${bagian.join(' • ')} (${tersaring.length} item)`;
+      }
+
+      if (tersaring.length === 0) {
+        wadah.innerHTML = '';
+        kotakKosong.classList.remove('tersembunyi');
+        return;
+      }
+
+      kotakKosong.classList.add('tersembunyi');
+
+      const urutanKategori = KATEGORI_LIST.filter((k) => k.id !== 'Semua').map((k) => k.id);
+      const daftarKatAktif = kategoriAktif === 'Semua' ? urutanKategori : [kategoriAktif];
+
+      let html = '';
+      daftarKatAktif.forEach((namaKat) => {
+        const itemsKat = tersaring.filter((m) => m.kategori === namaKat);
+        if (itemsKat.length === 0) return;
+
+        html += `
+          <section class="seksi-kategori" aria-label="${escapeHtml(namaKat)}">
+            <div class="kepala-kategori">
+              <h3 class="judul-kategori">${escapeHtml(namaKat)}</h3>
+              <span class="jumlah-item-kategori">${itemsKat.length} menu</span>
+            </div>
+            <div class="grid-menu">
+              ${itemsKat.map((menu) => renderSatuKartuMenu(menu)).join('')}
+            </div>
+          </section>
+        `;
+      });
+
+      wadah.innerHTML = html;
+    }
+
+    function renderSatuKartuMenu(menu) {
+      const qty = ambilQtyMenu(menu.id);
+      const badgeHtml = menu.labelTambahan
+        ? `<span class="badge-lauk">${escapeHtml(menu.labelTambahan)}</span>`
+        : '';
+
+      const kontrolHtml =
+        qty > 0
+          ? `
+            <div class="kontrol-qty-kartu">
+              <button type="button" class="btn-qty" onclick="ubahQty('${menu.id}', -1)" aria-label="Kurangi ${escapeHtml(menu.nama)}">−</button>
+              <span class="angka-qty">${qty}</span>
+              <button type="button" class="btn-qty plus" onclick="ubahQty('${menu.id}', 1)" aria-label="Tambah ${escapeHtml(menu.nama)}">+</button>
+            </div>
+          `
+          : `
+            <button type="button" class="btn-tambah-menu" onclick="tambahMenu('${menu.id}')">
+              + Tambah
+            </button>
+          `;
+
+      return `
+        <article class="kartu-menu ${qty > 0 ? 'di-keranjang' : ''}">
+          <div>
+            ${badgeHtml}
+            <h4 class="nama-menu">${escapeHtml(menu.nama)}</h4>
+            <p class="deskripsi-menu">${escapeHtml(menu.deskripsi)}</p>
+          </div>
+          <div class="bawah-kartu-menu">
+            <span class="harga-menu">${formatRupiah(menu.harga)}</span>
+            ${kontrolHtml}
+          </div>
+        </article>
+      `;
+    }
+
+    function tambahMenu(idMenu) {
+      const menu = MENU_DATA.find((m) => m.id === idMenu);
+      if (!menu) return;
+
+      sembunyikanValidasi();
+      const idx = keranjang.findIndex((item) => item.id === idMenu);
+      if (idx > -1) {
+        keranjang[idx].qty += 1;
+      } else {
+        keranjang.push({
+          id: menu.id,
+          nama: menu.nama,
+          harga: menu.harga,
+          qty: 1,
+        });
+      }
+
+      simpanData(KEY_KERANJANG, keranjang);
+      renderSemuaKeranjang();
+      renderDaftarMenu();
+    }
+
+    function ubahQty(idMenu, selisih) {
+      const idx = keranjang.findIndex((item) => item.id === idMenu);
+      if (idx === -1) return;
+
+      const baru = keranjang[idx].qty + selisih;
+      if (baru <= 0) {
+        keranjang.splice(idx, 1);
+      } else {
+        keranjang[idx].qty = baru;
+      }
+
+      simpanData(KEY_KERANJANG, keranjang);
+      renderSemuaKeranjang();
+      renderDaftarMenu();
+    }
+
+    function hapusDariKeranjang(idMenu) {
+      keranjang = keranjang.filter((item) => item.id !== idMenu);
+      simpanData(KEY_KERANJANG, keranjang);
+      renderSemuaKeranjang();
+      renderDaftarMenu();
+    }
+
+    function kosongkanKeranjang() {
+      keranjang = [];
+      simpanData(KEY_KERANJANG, keranjang);
+      renderSemuaKeranjang();
+      renderDaftarMenu();
+    }
+
+    function hitungTotalKeranjang() {
+      let totalPorsi = 0;
+      let totalHarga = 0;
+      keranjang.forEach((item) => {
+        totalPorsi += item.qty;
+        totalHarga += item.harga * item.qty;
+      });
+      return { totalPorsi, totalHarga };
+    }
+
+    function renderSemuaKeranjang() {
+      const { totalPorsi, totalHarga } = hitungTotalKeranjang();
+
+      document.getElementById('jumlahKeranjangHeader').textContent = totalPorsi;
+      document.getElementById('jumlahBawahBulat').textContent = totalPorsi;
+      document.getElementById('nominalBawahTeks').textContent = formatRupiah(totalHarga);
+      document.getElementById('ringkasanJumlahPorsi').textContent = `${totalPorsi} porsi`;
+      document.getElementById('ringkasanTotalHarga').textContent = formatRupiah(totalHarga);
+
+      document.getElementById('barKeranjangMelayang').classList.toggle('tersembunyi', totalPorsi === 0);
+      document.getElementById('btnKosongkanKeranjang').classList.toggle('tersembunyi', keranjang.length === 0);
+
+      const wadah = document.getElementById('wadahItemKeranjang');
+      if (keranjang.length === 0) {
+        wadah.innerHTML = `
+          <div style="text-align: center; padding: 20px 12px; border: 1px dashed var(--border-tegas); border-radius: 12px; background: #FFFFFF;">
+            <p style="font-weight: 700; font-size: 14px;">Keranjang masih kosong</p>
+            <p style="font-size: 12.5px; color: var(--teks-sekunder); margin-top: 4px;">
+              Tekan tombol <strong>+ Tambah</strong> pada menu di atas untuk memasukkan pesanan.
+            </p>
+          </div>
+        `;
+        return;
+      }
+
+      wadah.innerHTML = keranjang
+        .map(
+          (item) => `
+          <div class="item-keranjang-baris">
+            <div class="item-keranjang-info">
+              <div class="item-keranjang-nama">${escapeHtml(item.nama)}</div>
+              <div class="item-keranjang-sub">
+                ${formatRupiah(item.harga)} × ${item.qty} =
+                <span class="item-keranjang-subtotal">${formatRupiah(item.harga * item.qty)}</span>
+              </div>
+            </div>
+
+            <div class="item-keranjang-aksi">
+              <div class="kontrol-qty-kartu">
+                <button type="button" class="btn-qty" onclick="ubahQty('${item.id}', -1)" aria-label="Kurangi ${escapeHtml(item.nama)}">−</button>
+                <span class="angka-qty">${item.qty}</span>
+                <button type="button" class="btn-qty plus" onclick="ubahQty('${item.id}', 1)" aria-label="Tambah ${escapeHtml(item.nama)}">+</button>
+              </div>
+              <button type="button" class="btn-hapus-item" onclick="hapusDariKeranjang('${item.id}')" aria-label="Hapus ${escapeHtml(item.nama)}">✕</button>
+            </div>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    function gulirKeKeranjang() {
+      const target = document.getElementById('keranjang-checkout');
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function perbaruiFieldAlamat() {
+      const tipe = document.querySelector('input[name="tipePesanan"]:checked')?.value;
+      const grupAlamat = document.getElementById('grupAlamatAntar');
+      grupAlamat.classList.toggle('tersembunyi', tipe !== 'Antar ke Alamat');
+    }
+
+    function tampilkanValidasi(teks) {
+      const el = document.getElementById('pesanValidasiForm');
+      el.textContent = teks;
+      el.classList.remove('tersembunyi');
+    }
+
+    function sembunyikanValidasi() {
+      const el = document.getElementById('pesanValidasiForm');
+      el.textContent = '';
+      el.classList.add('tersembunyi');
+    }
+
+    function buatKodeUnik() {
+      const tgl = new Date();
+      const dd = String(tgl.getDate()).padStart(2, '0');
+      const mm = String(tgl.getMonth() + 1).padStart(2, '0');
+      const rnd = Math.floor(1000 + Math.random() * 9000);
+      return `MN-${dd}${mm}-${rnd}`;
+    }
+
+    function buatPesananLangsung(event) {
+      event.preventDefault();
+      sembunyikanValidasi();
+
+      if (keranjang.length === 0) {
+        tampilkanValidasi('Silakan pilih minimal 1 menu terlebih dahulu sebelum membuat pesanan.');
+        return;
+      }
+
+      const nama = document.getElementById('namaPemesan').value.trim();
+      const hp = document.getElementById('hpPemesan').value.trim();
+      const tipe = document.querySelector('input[name="tipePesanan"]:checked')?.value || 'Makan di Tempat';
+      const alamat = document.getElementById('alamatAntar').value.trim();
+      const catatan = document.getElementById('catatanPedas').value.trim();
+
+      if (!nama) {
+        tampilkanValidasi('Nama pemesan wajib diisi.');
+        document.getElementById('namaPemesan').focus();
+        return;
+      }
+
+      if (!hp) {
+        tampilkanValidasi('Nomor HP pemesan wajib diisi.');
+        document.getElementById('hpPemesan').focus();
+        return;
+      }
+
+      if (tipe === 'Antar ke Alamat' && !alamat) {
+        tampilkanValidasi('Alamat pengantaran wajib diisi untuk tipe Antar ke Alamat.');
+        document.getElementById('alamatAntar').focus();
+        return;
+      }
+
+      const { totalPorsi, totalHarga } = hitungTotalKeranjang();
+      const waktu = new Date().toLocaleString('id-ID', {
+        dateStyle: 'medium',
+        timeStyle: 'short',
+      });
+
+      const strukBaru = {
+        id: 'struk-' + Date.now() + '-' + Math.floor(Math.random() * 1000),
+        kode: buatKodeUnik(),
+        waktu,
+        nama,
+        hp,
+        tipe,
+        alamat: tipe === 'Antar ke Alamat' ? alamat : '',
+        catatan: catatan || '-',
+        items: keranjang.map((x) => ({ ...x })),
+        totalPorsi,
+        totalHarga,
+      };
+
+      daftarStruk.unshift(strukBaru);
+      simpanData(KEY_STRUK, daftarStruk);
+
+      keranjang = [];
+      simpanData(KEY_KERANJANG, keranjang);
+      document.getElementById('formBuatPesanan').reset();
+      perbaruiFieldAlamat();
+
+      renderSemuaKeranjang();
+      renderDaftarMenu();
+      renderDaftarStruk();
+      bukaModalStruk(strukBaru);
+    }
+
+    function buatTeksRingkasanStruk(struk) {
+      const barisMenu = struk.items
+        .map((it) => `- ${it.qty}x ${it.nama} (${formatRupiah(it.harga * it.qty)})`)
+        .join('\n');
+      const barisAlamat = struk.alamat ? `\nAlamat Antar: ${struk.alamat}` : '';
+
+      return [
+        `BUKTI PESANAN - RUMAH MAKAN MAS NONO`,
+        `Kode: ${struk.kode} | Waktu: ${struk.waktu}`,
+        `Pemesan: ${struk.nama} (${struk.hp})`,
+        `Tipe Pesanan: ${struk.tipe}${barisAlamat}`,
+        `Catatan/Pedas: ${struk.catatan}`,
+        `Rincian Menu:`,
+        barisMenu,
+        `Total (${struk.totalPorsi} porsi): ${formatRupiah(struk.totalHarga)}`,
+        `Lokasi RM: Jl. Kopkar Raya, Pandau Jaya, Kec. Siak Hulu, Kabupaten Kampar, Riau 28284`,
+        `Kontak RM: 0821-6954-1655`,
+      ].join('\n');
+    }
+
+    function salinRingkasanStruk(idStruk, idNotif) {
+      const struk = daftarStruk.find((s) => s.id === idStruk);
+      if (!struk) return;
+
+      const teks = buatTeksRingkasanStruk(struk);
+      const areaSementara = document.createElement('textarea');
+      areaSementara.value = teks;
+      areaSementara.setAttribute('readonly', '');
+      areaSementara.style.position = 'fixed';
+      areaSementara.style.left = '-9999px';
+      document.body.appendChild(areaSementara);
+      areaSementara.select();
+
+      let berhasil = false;
+      try {
+        berhasil = document.execCommand('copy');
+      } catch (e) {
+        berhasil = false;
+      }
+      document.body.removeChild(areaSementara);
+
+      const notif = document.getElementById(idNotif);
+      if (notif) {
+        notif.textContent = berhasil
+          ? 'Ringkasan bukti pesanan berhasil disalin ke papan klip.'
+          : 'Silakan blok teks ringkasan di atas untuk menyalin secara manual.';
+      }
+    }
+
+    function renderHtmlStruk(struk, denganAksi, prefixUnik) {
+      const rowsHtml = struk.items
+        .map(
+          (it) => `
+          <div class="struk-item-baris">
+            <span><strong>${it.qty}×</strong> ${escapeHtml(it.nama)}</span>
+            <strong>${formatRupiah(it.harga * it.qty)}</strong>
+          </div>
+        `
+        )
+        .join('');
+
+      const alamatHtml = struk.alamat
+        ? `<div><strong>Alamat Antar:</strong> ${escapeHtml(struk.alamat)}</div>`
+        : '';
+
+      const idNotif = `notif-${prefixUnik}-${struk.id}`;
+      const aksiHtml = denganAksi
+        ? `
+          <div class="struk-aksi-bar">
+            <button type="button" class="btn-kecil-aksi hijau" onclick="salinRingkasanStruk('${struk.id}', '${idNotif}')">
+              Salin Ringkasan
+            </button>
+            <button type="button" class="btn-kecil-aksi" onclick="window.print()">
+              Cetak Struk
+            </button>
+            <button type="button" class="btn-kecil-aksi" onclick="gulirKeKeranjang()">
+              Buat Pesanan Baru
+            </button>
+          </div>
+          <div id="${idNotif}" class="notifikasi-salin" aria-live="polite"></div>
+        `
+        : '';
+
+      return `
+        <article class="kartu-struk">
+          <div class="struk-kepala">
+            <span class="kode-pesanan-pill">${escapeHtml(struk.kode)}</span>
+            <span class="status-tercatat">Tercatat Langsung</span>
+          </div>
+
+          <div class="struk-meta">
+            <div><strong>Waktu:</strong> ${escapeHtml(struk.waktu)}</div>
+            <div><strong>Pemesan:</strong> ${escapeHtml(struk.nama)} (${escapeHtml(struk.hp)})</div>
+            <div><strong>Tipe:</strong> ${escapeHtml(struk.tipe)}</div>
+            ${alamatHtml}
+            <div><strong>Catatan / Pedas:</strong> ${escapeHtml(struk.catatan)}</div>
+          </div>
+
+          <div class="struk-rincian">
+            ${rowsHtml}
+            <div class="struk-total-baris">
+              <span>Total (${struk.totalPorsi} porsi)</span>
+              <span>${formatRupiah(struk.totalHarga)}</span>
+            </div>
+          </div>
+
+          <div class="struk-catatan-rm">
+            <strong>Rumah Makan Mas Nono</strong> • Jl. Kopkar Raya, Pandau Jaya, Kec. Siak Hulu, Kabupaten Kampar, Riau 28284 • HP: 0821-6954-1655
+          </div>
+
+          ${aksiHtml}
+        </article>
+      `;
+    }
+
+    function renderDaftarStruk() {
+      const wadah = document.getElementById('wadahDaftarStruk');
+      const btnHapus = document.getElementById('btnHapusSemuaStruk');
+
+      if (daftarStruk.length === 0) {
+        btnHapus.classList.add('tersembunyi');
+        wadah.innerHTML = `
+          <div style="grid-column: 1 / -1; text-align: center; padding: 24px 14px; border: 1px dashed var(--border-tegas); border-radius: 14px; background: #FFFDFB;">
+            <p style="font-weight: 700; font-size: 14px;">Belum ada bukti pesanan dibuat</p>
+            <p style="font-size: 12.5px; color: var(--teks-sekunder); margin-top: 4px;">
+              Setelah Anda menekan tombol <strong>Buat Pesanan Sekarang</strong>, struk pesanan akan muncul di sini.
+            </p>
+          </div>
+        `;
+        return;
+      }
+
+      btnHapus.classList.remove('tersembunyi');
+      wadah.innerHTML = daftarStruk.map((s) => renderHtmlStruk(s, true, 'riwayat')).join('');
+    }
+
+    function hapusSemuaStruk() {
+      daftarStruk = [];
+      simpanData(KEY_STRUK, daftarStruk);
+      renderDaftarStruk();
+    }
+
+    function bukaModalStruk(struk) {
+      document.getElementById('isiModalStruk').innerHTML = renderHtmlStruk(struk, true, 'modal');
+      document.getElementById('modalStrukInstan').classList.remove('tersembunyi');
+    }
+
+    function tutupModalStruk() {
+      document.getElementById('modalStrukInstan').classList.add('tersembunyi');
+    }
+
+    function buatPesananBaru() {
+      tutupModalStruk();
+      gulirKeKeranjang();
+      document.getElementById('namaPemesan').focus();
+    }
+
+    document.getElementById('modalStrukInstan').addEventListener('click', tutupModalStruk);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        tutupModalStruk();
+      }
+    });
+
+    (function mulaiAplikasi() {
+      document.getElementById('tahunFooter').textContent = new Date().getFullYear();
+      keranjang = muatData(KEY_KERANJANG, []);
+      daftarStruk = muatData(KEY_STRUK, []);
+
+      renderChipKategori();
+      renderDaftarMenu();
+      renderSemuaKeranjang();
+      renderDaftarStruk();
+    })();
+  </script>
+</body>
+</html>
